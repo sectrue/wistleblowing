@@ -82,8 +82,14 @@
             background: #fff;
             color: var(--text);
         }
+        input:focus, select:focus, textarea:focus, .btn:focus {
+            outline: 2px solid #0a5a8d;
+            outline-offset: 1px;
+        }
         textarea { min-height: 140px; resize: vertical; }
         .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+        .field-error { font-size: 12px; color: var(--danger); margin-top: 6px; }
+        .is-invalid { border-color: #d07070; background: #fff9f9; }
         .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
         .btn {
             border: 1px solid transparent;
@@ -151,6 +157,16 @@
             flex-wrap: wrap;
         }
         .spacer { margin-top: 16px; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
     </style>
 </head>
 <body>
@@ -166,4 +182,3 @@
 </div>
 </body>
 </html>
-

@@ -13,6 +13,9 @@
         @if (session('status'))
             <div class="alert ok spacer">{{ session('status') }}</div>
         @endif
+        @if ($errors->has('body'))
+            <div class="alert error spacer" role="alert" aria-live="assertive">Messaggio non inviato. Verifica il contenuto.</div>
+        @endif
 
         <div class="spacer">
             <label>Oggetto</label>
@@ -30,7 +33,7 @@
                 @forelse ($report->messages as $message)
                     <div class="timeline-item">
                         <div class="meta">
-                            {{ $message->direction->value }} · {{ optional($message->created_at)->format('d/m/Y H:i') }}
+                            {{ $message->direction->value }} - {{ optional($message->created_at)->format('d/m/Y H:i') }}
                         </div>
                         <div>{{ $message->body }}</div>
                     </div>
@@ -46,7 +49,10 @@
             <form method="POST" action="{{ route('portal.ui.messages.store', ['tenant' => $tenant->slug, 'publicCode' => $report->public_code]) }}">
                 @csrf
                 <label for="body">Invia un messaggio ai gestori</label>
-                <textarea id="body" name="body" minlength="2" maxlength="10000" required>{{ old('body') }}</textarea>
+                <textarea id="body" name="body" minlength="2" maxlength="10000" required @class(['is-invalid' => $errors->has('body')])>{{ old('body') }}</textarea>
+                @error('body')
+                    <div class="field-error">{{ $message }}</div>
+                @enderror
                 <div class="actions">
                     <button class="btn" type="submit">Invia messaggio</button>
                     <a class="btn secondary" href="{{ route('portal.ui.access.form', ['tenant' => $tenant->slug]) }}">Cambia pratica</a>

@@ -133,6 +133,52 @@ docker compose run --rm app php artisan test
 
 ## Stato corrente
 
+## 2026-07-22 - UI portale pubblico e memoria progetto
+
+### Completato
+- Implementata UI Blade MVP del portale segnalante per tenant.
+- Aggiunte pagine:
+  - home/selezione tenant;
+  - nuova segnalazione;
+  - conferma codice pratica + secret;
+  - accesso pratica;
+  - dettaglio pratica con messaggi.
+- Rifinita UX/compliance del portale:
+  - default segnalazione anonima;
+  - campi identificativi nascosti finche non si sceglie nominativa;
+  - errori campo-per-campo;
+  - focus visibile;
+  - alert accessibili;
+  - microcopy privacy/riservatezza.
+- Creato file memoria progetto `PROJECT_MEMORY.md`.
+- Verificato runtime Docker attivo:
+  - `wistleblowing-app-1`
+  - `wistleblowing-mysql-1`
+- Verificato portale demo `http://localhost:8000/portal/acme`.
+
+### File principali
+- `PROJECT_MEMORY.md`
+- `resources/views/layouts/portal.blade.php`
+- `resources/views/portal/home.blade.php`
+- `resources/views/portal/create.blade.php`
+- `resources/views/portal/confirmation.blade.php`
+- `resources/views/portal/access.blade.php`
+- `resources/views/portal/case.blade.php`
+- `app/Http/Controllers/Portal/PortalUiController.php`
+
+### Comandi rilevanti
+```bash
+docker compose ps
+docker compose run --rm app php artisan test --compact
+```
+
+### Esito
+- UI portale pubblico navigabile.
+- Docker runtime attivo.
+- Prossimo blocco consigliato: Fase 4 backoffice case management.
+
+## Stato corrente
+
 ### Ultima verifica
 ```bash
 docker compose run --rm app php artisan test --compact
@@ -144,6 +190,6 @@ docker compose run --rm app php artisan test --compact
 
 ## Prossime opzioni
 
-1. Implementare UI MVP del portale segnalante, punti 1-5 di `006-ui-roadmap.md`.
-2. Implementare backoffice case management, Fase 4 della roadmap principale.
-3. Aggiungere hardening privacy/compliance: cifratura campi sensibili, audit esteso, retention.
+1. Implementare backoffice case management, Fase 4 della roadmap principale.
+2. Aggiungere hardening privacy/compliance: cifratura campi sensibili, audit esteso, retention.
+3. Estendere UI/test del backoffice e completare quality gate.
