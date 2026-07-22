@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Backoffice\AuthController as BackofficeAuthController;
+use App\Http\Controllers\Backoffice\DashboardController as BackofficeDashboardController;
+use App\Http\Controllers\Backoffice\ReportController as BackofficeReportController;
 use App\Http\Controllers\Portal\PublicReportController;
 use App\Http\Controllers\Portal\PortalUiController;
 use App\Models\Tenant;
@@ -15,6 +18,8 @@ Route::get('/', function () {
     return view('portal.home', ['tenants' => $tenants]);
 });
 
+Route::get('/login', fn () => redirect()->route('backoffice.login'))->name('login');
+
 Route::prefix('backoffice')
     ->middleware(['auth:sanctum', 'tenant.context'])
     ->group(function (): void {
@@ -29,6 +34,23 @@ Route::prefix('backoffice')
             ]);
         });
     });
+
+Route::prefix('backoffice')->name('backoffice.')->group(function (): void {
+    Route::get('/login', [BackofficeAuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [BackofficeAuthController::class, 'login'])->name('login.store')->middleware('throttle:10,1');
+    Route::post('/logout', [BackofficeAuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+    Route::prefix('{tenant:slug}')
+        ->middleware(['auth', 'tenant.context'])
+        ->group(function (): void {
+            Route::get('/', BackofficeDashboardController::class)->name('dashboard');
+            Route::get('/reports', [BackofficeReportController::class, 'index'])->name('reports.index');
+            Route::get('/reports/{report}', [BackofficeReportController::class, 'show'])->name('reports.show');
+            Route::patch('/reports/{report}/status', [BackofficeReportController::class, 'updateStatus'])->name('reports.status');
+            Route::post('/reports/{report}/messages', [BackofficeReportController::class, 'storeMessage'])->name('reports.messages.store');
+            Route::post('/reports/{report}/notes', [BackofficeReportController::class, 'storeInternalNote'])->name('reports.notes.store');
+        });
+});
 
 Route::prefix('portal/{tenant:slug}')
     ->name('portal.ui.')

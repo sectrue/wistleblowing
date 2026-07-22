@@ -133,6 +133,60 @@ docker compose run --rm app php artisan test
 
 ## Stato corrente
 
+## 2026-07-22 - Fase 4: backoffice case management MVP
+
+### Completato
+- Aggiunto login backoffice session-based.
+- Aggiunto tenant context per route backoffice browser (`/backoffice/{tenant:slug}`), mantenendo compatibilita con header `X-Tenant-Slug`.
+- Implementata dashboard backoffice con contatori per stato e pratiche recenti.
+- Implementata lista segnalazioni filtrabile per stato e ricerca testuale.
+- Implementato dettaglio segnalazione con:
+  - dati operativi;
+  - dati sensibili separati;
+  - cambio stato;
+  - messaggi verso segnalante;
+  - note interne;
+  - allegati in sola lettura;
+  - timeline eventi pratica.
+- Centralizzata logica operativa in `CaseManagementService`.
+- Aggiunti audit/eventi per vista gestore, cambio stato, messaggi e note.
+- Aggiunto seeder demo backoffice.
+- Aggiunti test feature backoffice.
+
+### File principali
+- `app/Http/Controllers/Backoffice/AuthController.php`
+- `app/Http/Controllers/Backoffice/DashboardController.php`
+- `app/Http/Controllers/Backoffice/ReportController.php`
+- `app/Http/Requests/Backoffice/UpdateReportStatusRequest.php`
+- `app/Http/Requests/Backoffice/StoreBackofficeMessageRequest.php`
+- `app/Http/Requests/Backoffice/StoreInternalNoteRequest.php`
+- `app/Services/Backoffice/CaseManagementService.php`
+- `resources/views/layouts/backoffice.blade.php`
+- `resources/views/backoffice/auth/login.blade.php`
+- `resources/views/backoffice/dashboard.blade.php`
+- `resources/views/backoffice/reports/index.blade.php`
+- `resources/views/backoffice/reports/show.blade.php`
+- `database/seeders/DemoBackofficeSeeder.php`
+- `tests/Feature/BackofficeCaseManagementTest.php`
+- `routes/web.php`
+
+### Comandi rilevanti
+```bash
+docker compose run --rm app composer dump-autoload
+docker compose run --rm app php artisan test --compact
+docker compose exec app composer dump-autoload
+docker compose exec app php artisan optimize:clear
+docker compose exec app php artisan db:seed --class="Database\Seeders\DemoBackofficeSeeder" --force
+```
+
+### Esito
+- Login backoffice disponibile su `http://localhost:8000/backoffice/login`.
+- Credenziali demo:
+  - tenant `acme`
+  - email `case.manager@acme.test`
+  - password `password`
+- Test backoffice aggiunti e suite verde.
+
 ## 2026-07-22 - UI portale pubblico e memoria progetto
 
 ### Completato

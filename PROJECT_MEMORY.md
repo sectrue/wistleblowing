@@ -60,6 +60,7 @@ Autore Git locale:
 - Policy base per report, allegati e audit log.
 - API portale segnalante.
 - UI Blade portale segnalante MVP.
+- Backoffice case management MVP.
 - File `/tasks` con architettura, schema DB, roadmap, security model, UI roadmap e progress log.
 
 ### UI portale pubblico
@@ -157,6 +158,23 @@ Portale API:
 Backoffice placeholder:
 - `GET /backoffice/ping`
 
+Backoffice UI:
+- `GET /backoffice/login`
+- `POST /backoffice/login`
+- `POST /backoffice/logout`
+- `GET /backoffice/{tenant:slug}`
+- `GET /backoffice/{tenant:slug}/reports`
+- `GET /backoffice/{tenant:slug}/reports/{report}`
+- `PATCH /backoffice/{tenant:slug}/reports/{report}/status`
+- `POST /backoffice/{tenant:slug}/reports/{report}/messages`
+- `POST /backoffice/{tenant:slug}/reports/{report}/notes`
+
+Demo backoffice:
+- URL: `http://localhost:8000/backoffice/login`
+- Tenant: `acme`
+- Email: `case.manager@acme.test`
+- Password: `password`
+
 ## Test attuali
 
 Test feature:
@@ -166,6 +184,7 @@ Test feature:
 - `ReportPolicyTest`
 - `RolesSeederTest`
 - `TenantIsolationTest`
+- `BackofficeCaseManagementTest`
 
 Ultimo risultato noto:
 - `12 passed`
@@ -174,6 +193,11 @@ Ultimo risultato noto:
 Comando:
 ```bash
 docker compose run --rm app php artisan test --compact
+```
+
+Seeder demo backoffice:
+```bash
+docker compose exec app php artisan db:seed --class="Database\Seeders\DemoBackofficeSeeder" --force
 ```
 
 ## Comandi utili
@@ -215,16 +239,12 @@ Completare rifinitura UI portale pubblico:
 
 ### Dopo
 
-Fase 4 roadmap principale:
-- backoffice case management;
-- dashboard;
-- lista segnalazioni filtrabile;
-- dettaglio segnalazione;
-- cambio stato;
-- note interne;
-- messaggi verso segnalante;
-- allegati;
-- audit trail UI.
+Completare la seconda parte della Fase 4:
+- download allegati autorizzato;
+- audit log UI dedicata;
+- filtri piu ricchi;
+- gestione categorie backoffice;
+- miglioramento seed demo con segnalazioni realistiche.
 
 ### Hardening successivo
 
@@ -242,4 +262,3 @@ Fase 4 roadmap principale:
 - `.env.example` e impostato su MySQL Docker.
 - L'app puo essere percepita lenta al primo hit per Docker Desktop/WSL2 e bind mount da `C:\`.
 - Prima di pushare, eseguire test e verificare `http://localhost:8000/portal/acme`.
-

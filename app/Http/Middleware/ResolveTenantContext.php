@@ -24,7 +24,10 @@ class ResolveTenantContext
             return $next($request);
         }
 
-        $tenantSlug = (string) $request->header('X-Tenant-Slug', '');
+        $routeTenant = $request->route('tenant');
+        $tenantSlug = $routeTenant instanceof Tenant
+            ? $routeTenant->slug
+            : (string) ($request->route('tenant') ?: $request->header('X-Tenant-Slug', $request->session()->get('tenant_slug', '')));
 
         if ($tenantSlug === '') {
             abort(400, 'Missing tenant context.');
@@ -44,6 +47,7 @@ class ResolveTenantContext
         }
 
         $request->attributes->set('tenant', $tenant);
+        $request->session()->put('tenant_slug', $tenant->slug);
         TenantContext::set($tenant->id);
 
         return $next($request);
